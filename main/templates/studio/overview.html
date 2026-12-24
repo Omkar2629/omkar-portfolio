@@ -1,0 +1,18 @@
+{% extends 'studio/base.html' %}{% block content %}
+<div class="heading"><div><h1>Overview</h1><p>Welcome back, Omkar.</p></div><a class="btn primary" href="/dashboard/projects/add/"><span>+</span> New project</a></div>
+<div class="metrics">{% for key,label,count in stats %}<a class="box metric" href="/dashboard/{{ key }}/"><div class="tile"><svg><use href="#{{ key }}"/></svg></div><div><small>{{ label }}</small><strong>{{ count }}</strong></div></a>{% endfor %}</div>
+<div class="columns"><div>
+<section class="box"><div class="cap"><h2>Projects</h2><a href="/dashboard/projects/">Manage all →</a></div>
+{% for obj in projects %}{% include 'studio/row.html' with section='projects' %}{% empty %}<p class="empty">Add your first project.</p>{% endfor %}
+</section>
+<section class="box"><div class="cap"><h2>Inbox</h2><a href="/dashboard/messages/">View inbox →</a></div>
+{% for item in inbox %}<a class="row" href="/dashboard/messages/#msg{{ item.pk }}"><strong>{{ item.name }}</strong><small>{{ item.message|truncatechars:46 }}</small></a>{% empty %}<div class="empty"><svg><use href="#messages"/></svg><strong>No messages yet</strong><small>Contact form submissions will appear here.</small></div>{% endfor %}</section>
+</div><div>
+<section class="box profilecard"><div class="banner"></div><img alt="" src="{% if owner.portrait %}{{ owner.portrait.url }}{% else %}/static/images/Pfp.jpg{% endif %}"><h2>Omkar Subhankar</h2><p>{{ owner.designation }}</p><a class="btn" href="/dashboard/profile/"><svg><use href="#pen"/></svg> Edit profile</a></section>
+<section class="box quick"><div class="cap"><h2>Quick actions</h2></div>
+<a href="/dashboard/certifications/add/"><svg><use href="#certifications"/></svg>Add certification</a>
+<a href="/dashboard/experience/add/"><svg><use href="#experience"/></svg>Add experience</a>
+<a href="/dashboard/resume/"><svg><use href="#resume"/></svg>Update résumé</a>
+</section></div></div>
+{% if drafts %}<p>{{ drafts }} unpublished item{{ drafts|pluralize }}. <a class="link" href="/dashboard/preview/">Preview drafts ↗</a></p>{% endif %}
+{% endblock %}

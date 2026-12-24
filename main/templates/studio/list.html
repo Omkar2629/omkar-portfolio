@@ -1,0 +1,11 @@
+{% extends 'studio/base.html' %}{% block content %}
+<div class="heading"><div><h1>{{ title }}</h1>{% if active == 'projects' %}<p>Use the arrows to reorder, or drag on desktop. <span role="status" id="result"></span></p>{% endif %}</div>
+{% if active != 'messages' %}<a class="btn primary" href="{% url 'studio_add' active %}">+ Add new</a>{% endif %}</div>
+{% if active == 'messages' %}
+{% for msg in rows %}<article class="box pad" id="msg{{ msg.pk }}"><h2>{{ msg.name }} {% if not msg.opened %}<span class="pill">New</span>{% endif %}</h2><small>{{ msg.email }} · {{ msg.timestamp }}</small>{{ msg.message|linebreaks }}
+<div class="buttons"><a class="btn" href="mailto:{{ msg.email|urlencode }}">Reply by email</a>
+<form action="{% url 'studio_mark' msg.pk %}" method="post">{% csrf_token %}<button class="btn" name="opened" value="{{ msg.opened|yesno:'no,yes' }}">Mark {{ msg.opened|yesno:'unread,read' }}</button></form><a class="danger" href="{% url 'studio_delete' active msg.pk %}">Delete</a></div></article>
+{% empty %}<p class="box empty">Your inbox is empty.</p>{% endfor %}
+{% else %}<section class="box" {% if active == 'projects' %}id="order"{% endif %}>{% csrf_token %}
+{% for obj in rows %}{% if active == 'projects' %}{% include 'studio/row.html' with section=active sortable=True %}{% else %}{% include 'studio/row.html' with section=active %}{% endif %}{% empty %}<p class="empty">No items yet.</p>{% endfor %}</section>{% endif %}
+{% endblock %}

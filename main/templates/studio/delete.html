@@ -1,0 +1,4 @@
+{% extends 'studio/base.html' %}{% block content %}
+<section class="box pad"><h2>Delete “{{ obj }}”?</h2><p>This will permanently remove the record from the portfolio database.</p>
+<form class="buttons" method="post">{% csrf_token %}<button class="btn primary">Confirm deletion</button><a href="{% url 'studio_list' active %}">Cancel</a></form></section>
+{% endblock %}

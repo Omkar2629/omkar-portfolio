@@ -1,0 +1,55 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omkar Subhankar — Robotics Operations &amp; Backend Development</title>
+<meta name="description" content="Omkar Subhankar, {{ owner.designation }}. {{ owner.bio }}">
+<link rel="stylesheet" href="{% static 'v2/site.css' %}?v=mobile1"><script defer src="{% static 'v2/site.js' %}"></script><link rel="icon" href="{% static 'v2/icon.svg' %}"><link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}"><meta property="og:title" content="{% if item %}{{ item.title }} · {% endif %}Omkar Subhankar"><meta property="og:description" content="{{ owner.bio }}{{ item.summary }}"><meta property="og:type" content="website"></head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+</defs></svg>
+<a class="skip" href="#about">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="#top" aria-label="Omkar Subhankar home"><svg viewBox="0 0 54 36" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M51 5H39a6.5 6.5 0 0 0 0 13h4a6.5 6.5 0 0 1 0 13H30"/></svg></a>
+<nav id="nav" aria-label="Main"><a href="#about" class="active">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a></nav>
+<a href="#contact" class="btn dark talk">Get in touch <svg><use href="#out"/></svg></a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button></div></header>
+{% if preview %}<div class="previewbar">Private preview · Includes saved drafts <a href="/dashboard/">Dashboard ↗</a></div>{% endif %}
+<main class="wrap">
+<section id="about" class="hero">
+<div class="intro"><a href="#experience" class="status"><i></i> {{ owner.designation }}</a>
+<h1>Omkar<br><em>Subhankar</em></h1>
+<p>{{ owner.bio }}</p>
+<div class="actions"><a class="btn dark" href="#projects">View projects <svg><use href="#down"/></svg></a>
+<a class="btn line" href="{% if owner.resume %}{{ owner.resume.url }}{% else %}{% static 'v2/Omkar_Subhankar_Resume.pdf' %}{% endif %}" download="Omkar_Subhankar_Resume.pdf">Résumé <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+<div class="social"><a href="{{ owner.github }}" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 22v-3c-3 .8-4-.3-5-2.4l-1-1M15 22v-3.2c0-1-.25-1.7-1-2.3C18.5 16 21 14 21 9.8c0-1.6-.5-2.9-1.6-4 .4-1.3.3-2.5-.1-3.7-1.7 0-3 .8-4.2 1.6a14 14 0 0 0-6.2 0C7.7 2.9 6.4 2.1 4.7 2.1a6 6 0 0 0-.1 3.7A5.8 5.8 0 0 0 3 9.8c0 4.2 2.5 6.2 7 6.7-.7.6-1 1.2-1 2.3"/></svg></a>
+<a href="{{ owner.linkedin }}" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7m0-10v.1M11 10v7m0-4.2c0-3.6 6-4.1 6 .1V17"/></svg></a></div></div></div>
+<figure class="portrait"><div class="photo"><img src="{% if owner.portrait %}{{ owner.portrait.url }}{% else %}{% static 'images/Pfp.jpg' %}{% endif %}" alt="Omkar Subhankar smiling in front of a bookshelf"></div><div class="wave" aria-hidden="true"></div>
+<figcaption><svg><use href="#pin"/></svg>{{ owner.location }}</figcaption></figure>
+</section>
+<section class="block" id="experience"><div class="heading"><span>01</span><h2>Experience</h2></div>
+{% for item in internships %}<article class="job"><div class="mark {% if item.company == 'ATI Motors' %}ati{% endif %}" aria-hidden="true">{% if item.company == 'ATI Motors' %}ati{% else %}{{ item.company|first }}{% endif %}</div><div class="role"><h3>{{ item.role }}</h3><div class="company">{{ item.company }}</div>
+{{ item.description|linebreaks }}
+</div><time>{{ item.duration }}</time></article>{% endfor %}
+</section>
+<section id="projects" class="block"><div class="heading"><span>02</span><h2>Selected projects</h2></div><div class="cards">
+{% for item in projects %}<article class="card"><a href="{% url 'project_detail' item.slug %}" data-open="item-{{ item.pk }}">
+<div class="cover">{% if item.cover %}<img alt="" loading="lazy" src="{{ item.cover.url }}">{% elif item.slug == 'portfolio-website' or item.slug == 'uk-rail' or item.slug == 'crop-health' %}<img alt="" loading="lazy" src="{% static 'v2/' %}{% if item.slug == 'uk-rail' %}rail{% elif item.slug == 'crop-health' %}crop{% else %}cms{% endif %}.svg">{% else %}<div class="initial">{{ item.title|first|upper }}</div>{% endif %}</div>
+<small>{{ item.tech_stack }}</small><h3>{{ item.title }} <svg><use href="#out"/></svg></h3></a><p>{{ item.summary|default:item.description|truncatewords:32 }}</p>
+<dialog id="item-{{ item.pk }}" aria-label="{{ item.title }}"><form method="dialog"><button aria-label="Close project">×</button></form>{% include 'v2/content.html' %}</dialog></article>{% empty %}<p>New work coming soon.</p>{% endfor %}
+</div></section>
+<section id="skills" class="block split"><div class="heading"><span>03</span><h2>Skills</h2></div><div class="list">
+{% regroup skills by category as groups %}{% for group in groups %}<div><h3>{{ group.grouper }}</h3><p>{% for skill in group.list %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p></div>{% endfor %}
+</div></section>
+<section id="education" class="block split"><div class="heading"><span>04</span><h2>Education</h2></div><div class="list">
+{% for e in education %}<div><h3>{{ e.institute }}</h3><p>{{ e.degree }}</p><div class="academic">{{ e.year }}</div></div>{% endfor %}</div></section>
+<section id="credentials" class="block split"><div class="heading"><span>05</span><h2>Certifications</h2></div><div class="list">
+{% for c in certifications %}<div class="cert"><h3>{% if c.credential_link|slice:":8" == "https://" or c.image %}<a href="{% if c.credential_link|slice:":8" == "https://" %}{{ c.credential_link }}{% else %}{{ c.image.url }}{% endif %}" target="_blank" rel="noopener noreferrer">{{ c.title }} <svg><use href="#out"/></svg></a>{% else %}{{ c.title }}{% endif %}</h3><p>{{ c.issuer }} · {{ c.year }}</p>{% if c.description %}<details><summary>What I studied</summary><p>{{ c.description }}</p></details>{% endif %}</div>{% empty %}<p>Credentials will appear here.</p>{% endfor %}</div></section>
+</main>
+<footer id="contact"><div class="wrap"><h2>Let's talk<span>.</span></h2><p>Have a question about robotics or a project in mind?</p><a class="email" href="mailto:{{ owner.email }}">{{ owner.email }} <svg><use href="#out"/></svg></a>
+{% if not preview %}
+{% for m in messages %}{% if m.extra_tags == "contact" %}<p role="status">{{ m }}</p>{% endif %}{% endfor %}
+<details class="write" {% if contact_form.errors %}open{% endif %}><summary>Send a message</summary>
+<form method="post" action="/contact-submit/#contact">{% csrf_token %}{{ contact_form.as_p }}<button class="btn">Send message →</button></form></details>{% endif %}
+<div class="end"><span>© {% now "Y" %} Omkar Subhankar</span><a href="{{ owner.github }}">GitHub ↗</a><a href="{{ owner.linkedin }}">LinkedIn ↗</a><a href="#top">Back to top ↑</a><a href="{% if user.is_superuser %}/dashboard/{% else %}/login/{% endif %}" title="Portfolio Studio" aria-label="Portfolio Studio"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></a></div></div></footer>
+</body></html>

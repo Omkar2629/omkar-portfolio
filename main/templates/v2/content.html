@@ -1,0 +1,3 @@
+<small>{{ item.tech_stack }}</small><h2>{{ item.title }}<span>.</span></h2>{{ item.description|linebreaks }}
+{% if item.github_link|slice:":8" == 'https://' %}<a class="btn line" href="{{ item.github_link }}">Source ↗</a>{% endif %}
+{% if item.live_link|slice:":8" == 'https://' %}<a class="btn line" href="{{ item.live_link }}">Live project ↗</a>{% endif %}

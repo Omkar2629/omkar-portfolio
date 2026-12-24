@@ -1,0 +1,9 @@
+<div class="row" data-id="{{ obj.pk }}" {% if sortable %}draggable="true"{% endif %}>
+{% if sortable %}<div class="moves"><button aria-label="Move {{ obj }} up" data-step="-1">↑</button><button aria-label="Move {{ obj }} down" data-step="1">↓</button></div>{% endif %}
+{% if section == 'projects' %}
+{% if obj.cover %}<img src="{{ obj.cover.url }}" alt="">{% elif obj.slug == 'portfolio-website' or obj.slug == 'uk-rail' or obj.slug == 'crop-health' %}<img src="/static/v2/{% if obj.slug == 'portfolio-website' %}cms{% elif obj.slug == 'uk-rail' %}rail{% else %}crop{% endif %}.svg" alt="">{% else %}<div class="tile"><svg><use href="#projects"/></svg></div>{% endif %}
+{% endif %}
+<a class="info" href="{% url 'studio_edit' section obj.pk %}"><strong>{{ obj }}</strong><small>{{ obj.tech_stack }}{{ obj.category }}{{ obj.role }}{{ obj.institute }}{{ obj.issuer }}</small></a>
+{% if obj.published %}<span class="pill">Published</span>{% else %}<span class="pill draft">Draft</span>{% endif %}
+<a class="edit" href="{% url 'studio_edit' section obj.pk %}" aria-label="Edit {{ obj }}"><svg><use href="#pen"/></svg></a>
+</div>

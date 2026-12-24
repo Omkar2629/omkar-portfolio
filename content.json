@@ -1,0 +1,117 @@
+{
+  "project": [
+    {
+      "id": 1,
+      "title": "Portfolio CMS",
+      "description": "I separated the public portfolio from the editing dashboard. Django models hold the content, and slug-based routes give each project a permanent page. A REST API makes the same records available as JSON.\n\nI kept the résumé generator as a separate tool and made the public site focus on experience and work.",
+      "tech_stack": "Django · REST Framework",
+      "github_link": "",
+      "created_date": "2026-02-18T00:00:00+00:00",
+      "live_link": "",
+      "slug": "portfolio-website",
+      "cover": "",
+      "position": 10,
+      "summary": "A Django application that lets me publish projects and credentials without editing templates."
+    },
+    {
+      "id": 2,
+      "title": "UK rail journeys",
+      "description": "I explored the journey records in Python and built a Power BI report to compare routes and delays. Filtering by route makes it easier to see whether disruption is widespread or concentrated on a few journeys.\n\nI also looked at passenger feedback to compare the recorded service with the experience people described.",
+      "tech_stack": "Python · Power BI",
+      "github_link": "",
+      "created_date": "2025-10-01T00:00:00+00:00",
+      "live_link": "",
+      "slug": "uk-rail",
+      "cover": "",
+      "position": 11,
+      "summary": "An analysis of 2024 UK rail journeys, from travel patterns to delays and passenger feedback."
+    },
+    {
+      "id": 3,
+      "title": "Crop disease detection",
+      "description": "I used C for data processing and MongoDB to store and retrieve crop records. A Python model handled classification, keeping the prediction step separate from record management.\n\nThis was an academic prototype. It gave me practice connecting a model to an application and thinking about how the two exchange data.",
+      "tech_stack": "C · Python · MongoDB",
+      "github_link": "",
+      "created_date": "2025-08-01T00:00:00+00:00",
+      "live_link": "",
+      "slug": "crop-health",
+      "cover": "",
+      "position": 12,
+      "summary": "A prototype that combines agricultural records with a Python classification model."
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "B.Tech coursework in Computer Science & Engineering",
+      "institute": "Lovely Professional University",
+      "year": "2023 intake"
+    },
+    {
+      "id": 2,
+      "degree": "Class XII · Bhubaneswar, Odisha",
+      "institute": "ODM Public School",
+      "year": "2023"
+    },
+    {
+      "id": 3,
+      "degree": "Class X · Bhawanipatna, Odisha",
+      "institute": "Vimala Convent School",
+      "year": "2021"
+    }
+  ],
+  "internship": [
+    {
+      "id": 1,
+      "company": "ATI Motors",
+      "role": "Robotics Operations Center Intern",
+      "duration": "Jul 2026 — Present",
+      "description": "Support autonomous mobile robot operations. Familiar with Silver and Gold data layers and ELT workflows in Prefect and n8n."
+    },
+    {
+      "id": 2,
+      "company": "Null Class",
+      "role": "Data Analytics Intern",
+      "duration": "Mar 2025 — Jun 2025",
+      "description": "Analyzed Twitter engagement and sentiment using Python, Power BI and Tableau."
+    }
+  ],
+  "certification": [
+    {
+      "id": 2,
+      "title": "Computational Theory and Finite Automata",
+      "issuer": "Infosys Springboard",
+      "year": "2025",
+      "description": "",
+      "credential_link": "https://drive.google.com/file/d/1uAEY0qIbkwB-wgoTpX3CX7bFhKlqzJj6/view?usp=drive_link",
+      "image": ""
+    },
+    {
+      "id": 3,
+      "title": "ChatGPT-4 Prompt Engineering",
+      "issuer": "Infosys Springboard",
+      "year": "2025",
+      "description": "",
+      "credential_link": "https://drive.google.com/file/d/1bFHHtAcOCmaHMXwxTJIaISktbSWkKvxW/view?usp=drive_link",
+      "image": ""
+    },
+    {
+      "id": 4,
+      "title": "Fundamentals of Network Communication",
+      "issuer": "University of Colorado System - Coursera",
+      "year": "2024",
+      "description": "",
+      "credential_link": "https://drive.google.com/file/d/1REffJMYIFMUTWyzTS423kVjf0SRGjI99/view?usp=drive_link",
+      "image": ""
+    },
+    {
+      "id": 5,
+      "title": "Packet Switching Networks and Algorithms",
+      "issuer": "University of Colorado System - Coursera",
+      "year": "2024",
+      "description": "",
+      "credential_link": "https://drive.google.com/file/d/1CqLG-_TTK0M-pYyF7c8ee2yR6esMODNj/view?usp=drive_link",
+      "image": ""
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{% extends 'studio/base.html' %}{% block content %}
+<div class="heading"><div><h1>{{ title|capfirst }}</h1>
+{% if not single %}<p>Save a draft, then open Preview to see it before publishing.</p>{% elif active == 'resume' %}<p>Upload a PDF up to 5 MB. <a class="link" href="{% if owner.resume %}{{ owner.resume.url }}{% else %}/static/v2/Omkar_Subhankar_Resume.pdf{% endif %}" target="_blank">Current résumé ↗</a></p>{% endif %}</div></div>
+<form method="post" enctype="multipart/form-data" class="box pad editor">{% csrf_token %}
+{{ form.as_p }}
+<div class="buttons">{% if single %}<button class="btn primary">Save changes</button>{% else %}
+<button class="btn" name="action" value="draft">{% if obj.pk and obj.published %}Move to drafts{% else %}Save draft{% endif %}</button>
+<button class="btn primary" name="action" value="publish">{% if obj.pk and obj.published %}Save changes{% else %}Publish{% endif %}</button>
+{% if obj.pk %}<a class="danger" href="{% url 'studio_delete' active obj.pk %}">Delete</a>{% endif %}{% endif %}
+<a href="{% if single %}/dashboard/{% else %}{% url 'studio_list' active %}{% endif %}">Cancel</a></div></form>
+{% endblock %}

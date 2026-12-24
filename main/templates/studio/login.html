@@ -1,0 +1,4 @@
+{% extends 'studio/base.html' %}{% block login %}
+<main class="login"><section><div class="brand"><b>OS</b> Portfolio Studio</div><h1>Welcome back</h1><p>Sign in to manage your portfolio.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn primary">Sign in <span>→</span></button></form><a class="link" href="/">← Back to portfolio</a></section></main>
+{% endblock %}
